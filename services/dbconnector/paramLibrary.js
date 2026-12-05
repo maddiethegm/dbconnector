@@ -2,13 +2,14 @@
 
 const sql = require('mssql');
 const oracledb = require('oracledb');
+const log = require('./logger');
 
 // Load paramsConfig.json once at the start
 let paramsConfig;
 try {
     paramsConfig = require('./paramsConfig.json');
 } catch (error) {
-    console.error('Error reading JSON config:', error);
+    log.error('Error reading params config file', { error: error.message });
 }
 
 /**
@@ -19,26 +20,22 @@ try {
  */
 async function formatQueryParams(params) {
     const { DB_TYPE } = process.env;
-    let formattedParams = {};
 
-    console.log(`Formatting query parameters for ${DB_TYPE.toUpperCase()}...`); // Debugging log
-    console.log('Raw params:', params); // Log the raw parameters received
+    if (log.debug) {
+        log.debug(`Formatting query parameters for ${DB_TYPE.toUpperCase()}`, { 
+            paramCount: Object.keys(params).length,
+            params: JSON.stringify(params, null, 2)
+        });
+    }
 
     switch (DB_TYPE.toUpperCase()) {
         case 'MSSQL':
-            formattedParams = formatMSSQLParams(params, paramsConfig.mssql);
-            break;
-
+            return formatMSSQLParams(params, paramsConfig.mssql);
         case 'MARIADB':
-            formattedParams = formatMariaDBParams(params, paramsConfig.mariaDB);
-            break;
-
+            return formatMariaDBParams(params, paramsConfig.mariaDB);
         default:
-            throw new Error('Unsupported database type');
+            throw new Error(`Unsupported database type for parameter formatting: ${DB_TYPE}`);
     }
-
-    console.log('Formatted params:', formattedParams); // Log the formatted parameters
-    return formattedParams;
 }
 
 /**
@@ -49,14 +46,19 @@ async function formatQueryParams(params) {
  * @returns {Object} Formatted parameters.
  */
 function formatMSSQLParams(params, config) {
+    if (!config) {
+        throw new Error('SQL Server parameters config is not available');
+    }
+
     const formattedParams = {};
     for (const key in params) {
-        if (!config[key]) {
-            console.warn(`Parameter '${key}' not defined in the configuration.`);
+        const paramConfig = config[key];
+
+        if (!paramConfig) {
+            log.warn(`Parameter '${key}' not defined in SQL Server configuration. Skipping...`);
             continue;
         }
 
-        const paramConfig = config[key];
         let type;
 
         switch (paramConfig.type.toLowerCase()) {
@@ -84,9 +86,10 @@ function formatMSSQLParams(params, config) {
 
         formattedParams[key] = { type, value: params[key] };
     }
+
+    log.debug(`Formatted ${Object.keys(formattedParams).length} parameters for MSSQL`);
     return formattedParams;
 }
-
 
 /**
  * Formats query parameters for MariaDB.
@@ -96,46 +99,44 @@ function formatMSSQLParams(params, config) {
  * @returns {Object} Formatted parameters.
  */
 function formatMariaDBParams(params, config) {
+    if (!config) {
+        throw new Error('MariaDB parameters config is not available');
+    }
+
     const formattedParams = {};
     for (const key in params) {
-        if (!config[key]) {
-            console.warn(`Parameter '${key}' not defined in the configuration.`);
+        const paramConfig = config[key];
+
+        if (!paramConfig) {
+            log.warn(`Parameter '${key}' not defined in MariaDB configuration. Skipping...`);
             continue;
         }
 
-        const paramConfig = config[key];
         let type;
 
         switch (paramConfig.type.toLowerCase()) {
-            case 'char':
-                if (!paramConfig.length) {
-                    throw new Error(`Parameter '${key}' is missing length in configuration.`);
-                }
-                type = { type: 'CHAR', length: paramConfig.length };
-                break;
-            case 'uuid':
-                type = 'uuid';
-                break;
             case 'string':
-                type = 'string';
+                type = '?'; // MariaDB uses ? placeholders
                 break;
             case 'text':
-                type = 'text';
-                break;
-            case 'int':
-                type = 'int';
+                type = '?';
                 break;
             case 'boolean':
-                type = 'boolean';
+                type = '?';
+                break;
+            case 'uuid':
+                type = '?';
                 break;
             default:
-                throw new Error(`Unsupported parameter type: ${paramConfig.type} for parameter '${key}'`);
+                log.warn(`Unknown MariaDB parameter type '${paramConfig.type}' for '${key}'. Using string placeholder.`);
+                type = '?';
         }
 
         formattedParams[key] = { type, value: params[key] };
     }
+
+    log.debug(`Formatted ${Object.keys(formattedParams).length} parameters for MariaDB`);
     return formattedParams;
 }
 
 module.exports = { formatQueryParams };
-

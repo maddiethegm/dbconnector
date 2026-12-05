@@ -1,5 +1,7 @@
 // /services/dbconnector/queryConstructor.js
 
+const log = require('./logger');
+
 /**
  * Generates a SQL query string based on table, operation, and parameters.
  *
@@ -11,6 +13,8 @@
 async function generateQuery(table, operation, params) {
     const { DB_TYPE } = process.env;
     let query = '';
+
+    log.debug(`Generating query for ${operation.toUpperCase()} on table ${table}...`);
 
     switch (operation.toUpperCase()) {
         case 'CREATE':
@@ -29,20 +33,17 @@ async function generateQuery(table, operation, params) {
             validateDeleteParams(params);
             query = generateDeleteQuery(DB_TYPE, table, params);
             break;
-/*        case 'COMPARE':
-            validateCompareParams(params);
-            query = generateCompareQuery(DB_TYPE, table, params);
-            break; */
         case 'TEST':
             query = generateTestQuery(DB_TYPE);
             break;
         default:
-            throw new Error('Unsupported operation');
+            throw new Error(`Unsupported operation: ${operation}`);
     }
 
+    log.debug(`Generated query (length: ${query.length})`);
     return query;
 }
-/*
+
 /**
  * Validates parameters for CREATE operation.
  *
@@ -60,8 +61,8 @@ function validateCreateParams(params) {
  * @param {Object} params - Parameters for the SQL query.
  */
 function validateReadParams(params) {
-    if (params && typeof params !== 'object') {
-        throw new Error('Missing or invalid parameters for READ operation. Please provide an object with "ID" field.');
+    if (!params || typeof params !== 'object') {
+        throw new Error('Missing or invalid parameters for READ operation. Please provide an object with at least one search field.');
     }
 }
 
@@ -88,17 +89,6 @@ function validateDeleteParams(params) {
 }
 
 /**
- * Validates parameters for COMPARE operation.
- *
- * @param {Object} params - Parameters for the SQL query.
- *
-function validateCompareParams(params) {
-    if (!params || typeof params !== 'object' || !params.compareTable || !params.idField) {
-        throw new Error('Missing or invalid parameters for COMPARE operation. Please provide an object with "compareTable" and "idField" fields.');
-    }
-}*/ 
-
-/**
  * Generates a CREATE SQL query string based on database type, table, and parameters.
  *
  * @param {string} dbType - Type of database (e.g., 'MSSQL', 'ORACLE').
@@ -121,9 +111,10 @@ function generateCreateQuery(dbType, table, params) {
             placeholders = Object.keys(params).map(() => `?`).join(', '); // Use ? for MariaDB
             break;
         default:
-            throw new Error('Unsupported database type for this operation!');     
+            throw new Error(`Unsupported database type for CREATE operation: ${dbType}`);     
     }
 
+    log.debug(`CREATE query constructed: INSERT INTO ${table} (...)`);
     return `INSERT INTO ${table} (${columns}) VALUES (${placeholders});`;
 }
 
@@ -136,40 +127,45 @@ function generateCreateQuery(dbType, table, params) {
  * @returns {string} The constructed READ SQL query string.
  */
 function generateReadQuery(dbType, table, params) {
+    log.debug(`Generating READ query for ${table}`);
+
     // Start with the basic SELECT statement
     let query = `SELECT * FROM ${table}`;
 
     // Prepare an array to hold WHERE conditions
     const whereConditions = [];
+    const searchParams = [];
 
     for (const key in params) {
-        if (params[key]) {
-            let condition;
-            if (key === 'partialMatch') continue; // Skip the partialSearch flag
+        if (!params[key]) continue;
 
-            switch (dbType.toUpperCase()) {
-                case 'MSSQL':
-                    if (params.partialMatch) {
-                        condition = `${key} LIKE '%' + @${key} + '%'`;
-                        params[key] = `%${params[key]}%`; // Add % wildcard in params
-                    } else {
-                        condition = `${key} = @${key}`;
-                    }
-                    break;
-                case 'MARIADB':
-                    if (params.partialMatch) {
-                        condition = `${key} LIKE ?`;
-                        params[key] = `%${params[key]}%`; // Add % wildcard in params
-                    } else {
-                        condition = `${key} = ?`;
-                    }
-                    break;
-                default:
-                    throw new Error('Unsupported database type');
-            }
+        if (key === 'partialMatch') continue; // Skip the partialSearch flag
 
-            whereConditions.push(condition);
+        let condition;
+        switch (dbType.toUpperCase()) {
+            case 'MSSQL':
+                if (params.partialMatch) {
+                    condition = `${key} LIKE '%' + @${key} + '%'`;
+                    searchParams.push({ key, value: `%${params[key]}%`, type: sql.NVarChar(255) });
+                } else {
+                    condition = `${key} = @${key}`;
+                    searchParams.push({ key, value: params[key], type: sql.NVarChar(255) });
+                }
+                break;
+            case 'MARIADB':
+                if (params.partialMatch) {
+                    condition = `${key} LIKE ?`;
+                    searchParams.push({ key, value: `%${params[key]}%`, type: '?' });
+                } else {
+                    condition = `${key} = ?`;
+                    searchParams.push({ key, value: params[key], type: '?' });
+                }
+                break;
+            default:
+                throw new Error(`Unsupported database type for READ: ${dbType}`);
         }
+
+        whereConditions.push(condition);
     }
 
     // If there are any WHERE conditions, append them to the query
@@ -177,11 +173,12 @@ function generateReadQuery(dbType, table, params) {
         query += ` WHERE ${whereConditions.join(' AND ')}`;
     }
 
+    log.debug(`READ query constructed: ${query.slice(0, 200)}`);
     return query;
 }
 
 /**
- * Generates a UPDATE SQL query string based on database type, table, and parameters.
+ * Generates an UPDATE SQL query string based on database type, table, and parameters.
  *
  * @param {string} dbType - Type of database (e.g., 'MSSQL', 'ORACLE').
  * @param {string} table - The name of the database table.
@@ -189,6 +186,8 @@ function generateReadQuery(dbType, table, params) {
  * @returns {Promise<string>} The constructed UPDATE SQL query string.
  */
 async function generateUpdateQuery(dbType, table, params) {
+    log.debug(`Generating UPDATE query for ${table}`);
+
     const updateClause = Object.keys(params)
         .filter(key => key !== 'ID') // Exclude ID from update clause
         .map(key => {
@@ -200,7 +199,7 @@ async function generateUpdateQuery(dbType, table, params) {
                 case 'MARIADB':
                     return `${key} = ?`;
                 default:
-                    throw new Error('Unsupported database type');
+                    throw new Error(`Unsupported database type for UPDATE: ${dbType}`);
             }
         })
         .join(', ');
@@ -214,9 +213,10 @@ async function generateUpdateQuery(dbType, table, params) {
             whereClause = `WHERE ID = ?`;
             break;
         default:
-            throw new Error('Unsupported database type');
+            throw new Error(`Unsupported database type for UPDATE WHERE: ${dbType}`);
     }
 
+    log.debug(`UPDATE query constructed: ${table} SET ...`);
     return `UPDATE ${table} SET ${updateClause} ${whereClause};`;
 }
 
@@ -229,32 +229,43 @@ async function generateUpdateQuery(dbType, table, params) {
  * @returns {Promise<string>} The constructed DELETE SQL query string.
  */
 async function generateDeleteQuery(dbType, table, params) {
-    let idParam = params.ID || 'ID';
+    const idParam = params.ID || 'ID';
     
+    log.debug(`Generating DELETE query for ${table}`);
+
+    let whereClause;
     switch (dbType.toUpperCase()) {
         case 'MSSQL':
-            return `DELETE FROM ${table} WHERE ID = @ID;`;
+            whereClause = `WHERE ID = @ID`;
+            break;
         case 'MARIADB':
-            return `DELETE FROM ${table} WHERE ID = ?;`;
+            whereClause = `WHERE ID = ?`;
+            break;
         default:
-            throw new Error('Unsupported database type!');
+            throw new Error(`Unsupported database type for DELETE: ${dbType}`);
     }
+
+    log.debug(`DELETE query constructed: DELETE FROM ${table} ...`);
+    return `DELETE FROM ${table} ${whereClause};`;
 }
 
 /**
- * Generates a TEST SQL query string based on database type, table, and parameters.
+ * Generates a TEST SQL query string based on database type.
  *
  * @param {string} dbType - Type of database (e.g., 'MSSQL', 'ORACLE').
- * @returns {Promise<string>} The constructed DELETE SQL query string.
+ * @returns {Promise<string>} The constructed TEST SQL query string.
  */
 async function generateTestQuery(dbType) {
+    log.debug('Generating TEST query...');
+
     switch (dbType.toUpperCase()) {
         case 'MSSQL':
             return `SELECT @@SPID;`;
         case 'MARIADB':
             return `SELECT CONNECTION_ID();`;
         default:
-            throw new Error('Unsupported database type!');
+            throw new Error(`Unsupported database type for TEST: ${dbType}`);
     }
 }
+
 module.exports = { generateQuery };

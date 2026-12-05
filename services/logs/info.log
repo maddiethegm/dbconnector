@@ -1,0 +1,186 @@
+[2026-12-05 12:57:51] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 12:57:51] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 12:57:51] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 12:57:51] [WARN] Database type not configured. Available options: MSSQL, MARIADB
+[2026-12-05 12:57:51] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:23:52] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:23:55] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:23:55] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:23:55] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:23:55] [INFO] Connecting to MariaDB...
+[2026-12-05 13:23:55] [ERROR] Database connection failed:
+[2026-12-05 13:23:55] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:24:59] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:25:04] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:25:04] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:25:04] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:25:04] [INFO] Connecting to MariaDB...
+[2026-12-05 13:25:04] [ERROR] Database connection failed:
+[2026-12-05 13:25:04] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:25:32] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:25:37] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:25:37] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:25:37] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:25:37] [INFO] Connecting to MariaDB...
+[2026-12-05 13:25:37] [ERROR] Database connection failed:
+[2026-12-05 13:25:37] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:27:31] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:27:36] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:27:36] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:27:36] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:27:36] [INFO] Connecting to MariaDB...
+[2026-12-05 13:27:36] [ERROR] Database connection failed:
+[2026-12-05 13:27:36] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:27:39] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:28:13] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:28:13] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:28:13] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:28:13] [INFO] Connecting to MariaDB...
+[2026-12-05 13:28:13] [ERROR] Database connection failed:
+[2026-12-05 13:28:13] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:30:24] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:30:29] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:30:29] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:30:29] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:30:29] [INFO] Connecting to MariaDB...
+[2026-12-05 13:30:29] [ERROR] Database connection failed:
+[2026-12-05 13:30:29] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:31:20] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:31:25] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:31:25] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:31:25] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:31:25] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:25] [INFO] MariaDB connection established
+[2026-12-05 13:31:25] [INFO] Database connection validated successfully
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] CREATE query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] CREATE query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] CREATE query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] CREATE query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] UPDATE query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] READ query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] READ query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [WARN] Parameter 'partialMatch' not defined in MariaDB configuration. Skipping...
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] READ query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:31:33] [INFO] Connecting to MariaDB...
+[2026-12-05 13:31:33] [INFO] MariaDB connection established
+[2026-12-05 13:31:33] [INFO] Executing MariaDB query
+[2026-12-05 13:31:33] [INFO] MariaDB connection closed
+[2026-12-05 13:31:33] [ERROR] DELETE query failed
+[2026-12-05 13:31:33] [ERROR] API request failed
+[2026-12-05 13:38:18] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:40:18] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:40:18] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:40:18] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:40:18] [INFO] Connecting to MariaDB...
+[2026-12-05 13:40:18] [INFO] MariaDB connection established
+[2026-12-05 13:40:18] [INFO] Database connection validated successfully
+[2026-12-05 13:40:18] [INFO] Connecting to MariaDB...
+[2026-12-05 13:40:18] [INFO] MariaDB connection established
+[2026-12-05 13:40:18] [INFO] Creating test table: test
+[2026-12-05 13:40:18] [ERROR] Failed to create test table: test
+[2026-12-05 13:40:18] [ERROR] Warning: Database connection validation failed
+[2026-12-05 13:42:41] [INFO] Shutting down gracefully due to SIGINT signal
+[2026-12-05 13:42:41] [INFO] ║     Graceful shutdown initiated                   ║
+[2026-12-05 13:42:41] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:42:41] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:41] [INFO] MariaDB connection established
+[2026-12-05 13:42:41] [INFO] Cleaning up test table: test
+[2026-12-05 13:42:41] [ERROR] Failed to cleanup test table: test
+[2026-12-05 13:42:41] [WARN] Warning: Failed to cleanup during shutdown:
+[2026-12-05 13:42:48] [INFO] 
+╔══════════════════════════════════════════════════╗
+[2026-12-05 13:42:48] [INFO] ║     DBConnector API Server is running           ║
+[2026-12-05 13:42:48] [INFO] ╚══════════════════════════════════════════════════╝
+[2026-12-05 13:42:48] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:48] [INFO] MariaDB connection established
+[2026-12-05 13:42:48] [INFO] Database connection validated successfully
+[2026-12-05 13:42:48] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:48] [INFO] MariaDB connection established
+[2026-12-05 13:42:48] [INFO] Creating test table: test
+[2026-12-05 13:42:48] [INFO] Test table 'test' created successfully
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [WARN] Parameter 'partialMatch' not defined in MariaDB configuration. Skipping...
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
+[2026-12-05 13:42:57] [INFO] Connecting to MariaDB...
+[2026-12-05 13:42:57] [INFO] MariaDB connection established
+[2026-12-05 13:42:57] [INFO] Executing MariaDB query
+[2026-12-05 13:42:57] [INFO] MariaDB connection closed
